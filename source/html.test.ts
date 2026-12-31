@@ -94,3 +94,10 @@ test("monospaceBlock w/ language", () => {
 		'<pre><code class="language-python">pre-formatted fixed-width code block written in the Python programming language</code></pre>',
 	);
 });
+
+test("url escapes the attribute without changing label formatting", () => {
+	strictEqual(
+		format.url("<b>link</b>", 'https://example.org/?a=1&lt=2&b="3"'),
+		'<a href="https://example.org/?a=1&amp;lt=2&amp;b=&quot;3&quot;"><b>link</b></a>',
+	);
+});

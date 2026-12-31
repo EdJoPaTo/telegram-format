@@ -17,6 +17,11 @@ export function bold(text: string): string {
 
 /** Format the input text italic */
 export function italic(text: string): string {
+	// Telegram greedily reads the first two underscores as underline.
+	if (text.startsWith("__") && text.endsWith("__") && text.length >= 4) {
+		return underline(`_${text.slice(2, -2)}_`);
+	}
+
 	return `_${text}_`;
 }
 
@@ -27,7 +32,9 @@ export function strikethrough(text: string): string {
 
 /** Underline the input text */
 export function underline(text: string): string {
-	return `__${text}__`;
+	// Separate a closing italic marker from the closing underline marker.
+	const separator = text.startsWith("_") && text.endsWith("_") ? "**" : "";
+	return `__${text}${separator}__`;
 }
 
 /** Format the input text as blockquote */
