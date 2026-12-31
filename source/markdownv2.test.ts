@@ -92,3 +92,9 @@ test("monospaceBlock w/ language", () => {
 		"```python\npre-formatted fixed-width code block written in the Python programming language\n```",
 	);
 });
+
+test("italic and underline close with an empty bold separator", () => {
+	strictEqual(format.italic(format.underline("x")), "___x_**__");
+	strictEqual(format.underline(format.italic("x")), "___x_**__");
+	strictEqual(format.underline(format.escape("x_")), "__x\\___");
+});

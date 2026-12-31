@@ -77,7 +77,7 @@ export function monospaceBlock(
 
 /** Create an url with a label text */
 export function url(label: string, url: string): string {
-	return `[${label.replace(/]/, "")}](${url.replace(/\)/, "")})`;
+	return `[${label.replace(/]/g, "")}](${url.replace(/\)/g, "")})`;
 }
 
 /** Create a user mention with a label text */

@@ -82,3 +82,10 @@ test("spoiler", () => {
 test("tgEmoji", () => {
 	throws(() => format.tgEmoji("👍", "5368324170671202286"));
 });
+
+test("url removes all closing delimiters", () => {
+	strictEqual(
+		format.url("a]b]c", "https://example.org/(a)_(b)"),
+		"[abc](https://example.org/(a_(b)",
+	);
+});
